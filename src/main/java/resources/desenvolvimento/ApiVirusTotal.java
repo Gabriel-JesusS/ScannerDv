@@ -20,7 +20,6 @@ import static resources.desenvolvimento.ApiFileEntry.DirectorialFilesFound;
 import static resources.desenvolvimento.ScannerDvTerminal.VerificFile;
 
 
-
 public class ApiVirusTotal {
 
 
@@ -74,19 +73,29 @@ public class ApiVirusTotal {
                 .path("attributes")
                 .path("last_analysis_stats");
 
-
-        System.out.println("--- RESULTADO VIRUSTOTAL --- \n");
+        System.out.println(
+                "╔══════════════════════════════════════════╗\n" +
+                        "║          RESULTADO VIRUSTOTAL            ║\n" +
+                        "╠══════════════════════════════════════════╣\n" +
+                        String.format("║ Contagem de arquivos: %-17d  ║%n", DirectorialFilesFound.size()) +
+                        String.format("║ Nome do arquivo: %-22s  ║%n", filesScanner.getFileName()) +
+                        "║                                          ║\n" +
+                        "║                                          ║\n" +
+                        "╚══════════════════════════════════════════╝"
+        );
         //Nome do arquivo
-        System.out.println("Contagem de arquivos:" + DirectorialFilesFound.size());
-        System.out.println("Nome do arquivo: " + filesScanner.getFileName());
+        ;
 //loop para coletar os dados do json da api
         for (Map.Entry<String, JsonNode> campo : stats.properties()) {
 
             String Category = campo.getKey();
             JsonNode valores = campo.getValue();
 
-
-            System.out.println("Categoria: " + Category + ":" + valores.asInt() + "\n");
+            System.out.println("╔══════════════════════════════════════════════════════╗\n" +
+                            String.format("║ Categoria: %-40s  ║%n", Category) +
+                            String.format("║ Detecções: %-40d  ║%n", valores.asInt()) +
+                               "╚══════════════════════════════════════════════════════╝"
+            );
 
             VerificFile(Category, valores.asInt(), filesScanner, directorEntry);
         }

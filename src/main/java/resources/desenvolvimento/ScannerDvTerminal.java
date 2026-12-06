@@ -10,14 +10,41 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Stream;
 
+import static org.jline.terminal.TerminalBuilder.*;
+import static org.jline.utils.AttributedStyle.*;
+
+import org.jline.utils.AttributedString;
+import org.jline.utils.AttributedStyle;
+
 import static resources.desenvolvimento.ApiFileEntry.DirectorialFilesFound;
 
 public class ScannerDvTerminal {
 
+    //reseta as cores do terminal
+    static final String RESET = "\u001B[0m";
+
     public static String getDirector(Scanner scanner) {
-//Cria um loop para
+//Cria um loop para digitar novamente o diretorio
         while (true) {
-            System.out.println("digite o nome da pasta:");
+
+            System.out.println(
+                    "╔══════════════════════════════════════════╗\n" +
+                    "║        ███████╗ ██████╗  ██╗   ██╗       ║\n" +
+                    "║        ██╔════╝██╔══██╗ ██║   ██║        ║\n" +
+                    "║        ███████╗██║  ██║ ██║   ██║        ║\n" +
+                    "║        ╚════██║██║  ██║ ╚██╗ ██╔╝        ║\n" +
+                    "║        ███████║██████╔╝  ╚████╔╝         ║\n" +
+                    "║        ╚══════╝╚═════╝    ╚═══╝          ║\n" +
+                    "║                                          ║\n" +
+                    "║          JAVA SECURITY SCANNER           ║\n" +
+                    "║                                          ║\n" +
+                    "╠══════════════════════════════════════════╣\n" +
+                    "║  [+] SYSTEM ONLINE                       ║\n" +
+                    "║  [+] SECURITY MODULE ACTIVE              ║\n" +
+                    "║  [+] SCANNER READY                       ║\n" +
+                    "╚══════════════════════════════════════════╝");
+
+            System.out.println("\u001B[32m + DIGITE O NOME DA PASTA PARA SER ANALISADA:  " + RESET);
             String inputDirector = scanner.nextLine().trim();
 
             //cria uma condição para não criar outrar Quarentena dentro dela propria
@@ -66,8 +93,8 @@ public class ScannerDvTerminal {
 
 
     public static void perguntarNovaVarredura() {
-        System.out.println("\n-----------------------------------------");
-        System.out.print("Deseja realizar uma nova varredura? (s/n): ");
+
+        System.out.print("\u001B[33m[>] DESEJA REALIZAR UMA NOVA VARREDURA? (N/S)" + RESET);
         Scanner scanner = new Scanner(System.in);
         String inputDirector = scanner.nextLine().trim();
 
@@ -79,7 +106,7 @@ public class ScannerDvTerminal {
 
         }
         //retorna ao loop para fazer outra varredura
-     getDirector(scanner);
+        getDirector(scanner);
     }
 
 
